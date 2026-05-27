@@ -10,8 +10,9 @@ prove cleanly; programs that try to escape the sandbox fail the proof.
 
 ## Available tools
 
-After `just bootstrap`, the following are installed under `tools/<name>/`
-and documented under `agents/skills/<name>/SKILL.md`:
+The following are pre-installed under `tools/<name>/` and documented
+under `agents/skills/<name>/SKILL.md` (both checked in; `just bootstrap`
+refreshes them against the local clauz3 wheel):
 
 - `filesystem` — `read_file(path)`, `write_file(path, content)`
 - `grep` — `grep(pattern, path) -> list[str]`
