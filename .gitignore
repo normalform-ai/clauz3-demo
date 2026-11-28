@@ -1,6 +1,7 @@
-# cz3tools/ and agents/ are checked in. `just bootstrap` overwrites them with
-# whatever stdlib version the local clauz3 wheel ships; running it after
-# clauz3 upgrades is how you refresh, and the diff is the upgrade.
+# .clauz3/cz3tools/ and .clauz3/skills/ are checked in. `just bootstrap`
+# overwrites them with whatever stdlib version the pinned clauz3 ships;
+# running it after bumping the pin is how you refresh, and the diff is the
+# upgrade. .clauz3/.gitignore (generated) excludes caches and local state.
 
 # Scratch contents are user/agent output; keep the dir but not its contents.
 scratch/*
