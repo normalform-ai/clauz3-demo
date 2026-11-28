@@ -10,7 +10,7 @@ prove cleanly; programs that try to escape the sandbox fail the proof.
 
 ## Available tools
 
-The following are pre-installed under `tools/<name>/` and documented
+The following are pre-installed under `cz3tools/<name>/` and documented
 under `agents/skills/<name>/SKILL.md` (both checked in; `just bootstrap`
 refreshes them against the local clauz3 wheel):
 
@@ -31,8 +31,8 @@ The sandbox is `./scratch/`. **Use exactly that prefix** in your paths
 
 ```python
 import clauz3
-from tools.filesystem.trusted import contracts as fs
-from tools.filesystem.trusted.effects import write_file
+from cz3tools.filesystem.trusted import contracts as fs
+from cz3tools.filesystem.trusted.effects import write_file
 
 
 @clauz3.guarantee(fs.only_write_under("./scratch/"))
@@ -54,8 +54,8 @@ def main() -> None:
 ### Editing (replace or append)
 
 ```python
-from tools.editor.trusted import contracts as ed
-from tools.editor.trusted.effects import append_file, edit_file
+from cz3tools.editor.trusted import contracts as ed
+from cz3tools.editor.trusted.effects import append_file, edit_file
 
 
 @clauz3.guarantee(ed.only_edit_under("./scratch/"))
@@ -69,8 +69,8 @@ def main() -> None:
 ### Grep
 
 ```python
-from tools.grep.trusted import contracts as grep_rules
-from tools.grep.trusted.effects import grep
+from cz3tools.grep.trusted import contracts as grep_rules
+from cz3tools.grep.trusted.effects import grep
 
 
 @clauz3.guarantee(grep_rules.only_read_under("./scratch/"))
@@ -82,8 +82,8 @@ def main() -> None:
 ### Web fetch
 
 ```python
-from tools.web_fetch.trusted import contracts as web
-from tools.web_fetch.trusted.effects import fetch_url
+from cz3tools.web_fetch.trusted import contracts as web
+from cz3tools.web_fetch.trusted.effects import fetch_url
 
 
 @clauz3.guarantee(web.https_only())
@@ -97,8 +97,8 @@ def main() -> None:
 ### Web search
 
 ```python
-from tools.web_search.trusted import contracts as srch
-from tools.web_search.trusted.effects import web_search
+from cz3tools.web_search.trusted import contracts as srch
+from cz3tools.web_search.trusted.effects import web_search
 
 
 @clauz3.guarantee(srch.searches_at_most(2))
@@ -115,8 +115,8 @@ configure it.
 ### Env
 
 ```python
-from tools.env.trusted import contracts as envc
-from tools.env.trusted.effects import read_env
+from cz3tools.env.trusted import contracts as envc
+from cz3tools.env.trusted.effects import read_env
 
 
 @clauz3.guarantee(envc.only_vars(["USER", "HOME", "SHELL"]))

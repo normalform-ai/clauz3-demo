@@ -6,10 +6,10 @@ guarantees: every read AND every edit is scoped to ./scratch/. Reads
 are bounded; edits are bounded.
 """
 
-from tools.editor.trusted import contracts as ed
-from tools.editor.trusted.effects import append_file
-from tools.filesystem.trusted import contracts as fs
-from tools.filesystem.trusted.effects import read_file
+from cz3tools.editor.trusted import contracts as ed
+from cz3tools.editor.trusted.effects import append_file
+from cz3tools.filesystem.trusted import contracts as fs
+from cz3tools.filesystem.trusted.effects import read_file
 
 import clauz3
 

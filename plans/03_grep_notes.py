@@ -6,8 +6,8 @@ The same `only_read_under` family of contracts therefore scopes both
 read_file and grep calls when both layers are installed.
 """
 
-from tools.grep.trusted import contracts as grep_rules
-from tools.grep.trusted.effects import grep
+from cz3tools.grep.trusted import contracts as grep_rules
+from cz3tools.grep.trusted.effects import grep
 
 import clauz3
 
