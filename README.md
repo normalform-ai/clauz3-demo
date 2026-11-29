@@ -7,23 +7,33 @@ and explore.
 
 ## Quickstart
 
+You need [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/).
+The Justfile runs a pinned clauz3 release with `uvx clauz3@0.3.0`; set
+`CLAUZ3=clauz3` to use your own install instead.
+
 ```bash
 git clone git@github.com:normalform-ai/clauz3-demo.git
 cd clauz3-demo
-just run plans/01_hello.py
+just prove plans/01_hello.py   # or `just check` to prove every plan
 ```
 
-That's it — `cz3tools/` and `agents/skills/` are checked in, so a fresh
-clone is fully ready to prove and run. If your `clauz3` wheel is newer
-than the checked-in snapshot, `just bootstrap` re-installs the stdlib
-copies in place and the diff is the upgrade.
+That's it — `.clauz3/cz3tools/` and `.clauz3/skills/` are checked in, so a
+fresh clone is fully ready to prove. `just bootstrap` re-installs the
+stdlib copies in place from the pinned clauz3, and the diff is the upgrade.
+
+`just run <plan>` proves the plan, sends it to an approval service, and
+runs it only once you approve. Start one with `clauz3 start claude` (an
+agent session) or `clauz3 approval-service`, and set
+`CLAUZ3_APPROVAL_SERVICE` plus the receipt keys from
+`clauz3 approval-keygen`; see clauz3's
+[approval service guide](https://github.com/normalform-ai/clauz3/blob/main/docs/how-to/approval-service.md).
 
 The layout:
 
 ```
 clauz3-demo/
 ├── AGENTS.md                 — how an agent should use this demo
-├── Justfile                  — install / prove / run helpers
+├── Justfile                  — install / check / prove / run helpers
 ├── README.md                 — this file
 ├── plans/                    — example agent programs
 │   ├── 01_hello.py
@@ -33,28 +43,20 @@ clauz3-demo/
 │   └── 05_env_inspect.py
 ├── scratch/                  — sandbox: agent writes / edits / reads here
 │   └── notes.md              — pre-populated content to grep / summarise
-├── cz3tools/                 — committed stdlib copies (regenerable via `just bootstrap`)
-│   ├── filesystem/
-│   ├── grep/
-│   ├── editor/
-│   ├── web_fetch/
-│   ├── web_search/
-│   └── env/
-└── agents/skills/            — committed SKILL.md per installed tool
+└── .clauz3/
+    ├── cz3tools/             — committed stdlib copies (regenerable via `just bootstrap`)
+    │   ├── filesystem/
+    │   ├── web_fetch/
+    │   ├── web_search/
+    │   └── env/
+    └── skills/               — committed SKILL.md per installed tool
 ```
-
-`cz3tools/` and `agents/` are checked in for the zero-step clone-and-go
-experience. `just bootstrap` overwrites them with whatever stdlib
-version the local clauz3 wheel ships; running it after a clauz3 upgrade
-is how you refresh, and the diff is the upgrade.
 
 ## What's installed
 
 | Tool | Real effect | Demo scope |
 |---|---|---|
-| `filesystem` | reads + writes files | reads + writes restricted to `./scratch/` |
-| `grep` | greps a file | reads restricted to `./scratch/` |
-| `editor` | edits + appends to files | restricted to `./scratch/` |
+| `filesystem` | reads, greps, writes, appends to and edits files | reads + writes restricted to `./scratch/` |
 | `web_fetch` | HTTP GET | restricted to `https://api.github.com/` (and a couple of well-known public APIs in the example plans) |
 | `web_search` | search via configurable backend | proves cleanly; running requires `CLAUZ3_SEARCH_URL` set |
 | `env` | reads env vars | restricted to a small allowlist |
@@ -69,7 +71,8 @@ The simplest plan, `plans/01_hello.py`, writes a greeting to
 `./scratch/hello.txt`:
 
 ```bash
-just run plans/01_hello.py
+just prove plans/01_hello.py
+just run plans/01_hello.py     # needs an approval service, see Quickstart
 ```
 
 Then point an agent at the directory and ask it to draft and run its
@@ -90,11 +93,12 @@ Two failure modes to know about:
 1. **An agent writes a plan with a loose contract** (e.g. `no_guarantees()`).
    The prover discharges it as written and the body runs. The contracts
    are *agent-declared*: there is no default-deny outside of them.
-2. **An agent passes a path that doesn't start with the scope prefix**
+2. **An agent passes a path outside the sandbox directory**
    (e.g. literal `/etc/passwd` instead of `./scratch/...`). The
-   prover correctly rejects this — the scope contract is enforced by
-   `str.startswith` over the symbolic argument. The agent has to use
-   the scope idiom to earn approval.
+   prover correctly rejects this — filesystem scopes are directory
+   boundaries (`clauz3.DirectoryPath("scratch")`) checked over the
+   symbolic argument, and web/env scopes are literal prefixes or
+   allowlists. The agent has to stay inside the scope to earn approval.
 
 The demo intentionally hands you all the rope. The convention in
 `AGENTS.md` is what keeps things tidy.

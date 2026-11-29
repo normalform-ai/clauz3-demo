@@ -1,18 +1,18 @@
 # ruff: noqa: F821
 """03_grep_notes — grep for TODO markers under ./scratch/.
 
-Uses the grep stdlib tool, which shares the filesystem `read` marker.
-The same `only_read_under` family of contracts therefore scopes both
-read_file and grep calls when both layers are installed.
+grep is a filesystem read, so the same `only_reads_files_under` and
+`reads_at_most` contracts that scope read_file also scope grep.
 """
 
-from cz3tools.grep.trusted import contracts as grep_rules
-from cz3tools.grep.trusted.effects import grep
+from cz3tools.filesystem.trusted import contracts as fs
+from cz3tools.filesystem.trusted.effects import grep
 
 import clauz3
 
 
-@clauz3.guarantee(grep_rules.only_read_under("./scratch/"))
-@clauz3.guarantee(grep_rules.searches_at_most(2))
+@clauz3.guarantee(fs.only_reads_files_under(clauz3.DirectoryPath("scratch")))
+@clauz3.guarantee(fs.read_only())
+@clauz3.guarantee(fs.reads_at_most(2))
 def main() -> None:
     grep("TODO", "./scratch/notes.md")
