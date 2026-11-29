@@ -5,20 +5,20 @@ description: Trusted clauz3 tools and contracts for the filesystem domain. Use w
 
 # filesystem trusted layer
 
-Trusted `filesystem` tools installed under `tools/filesystem/trusted/`.
+Trusted `filesystem` tools installed under `cz3tools/filesystem/trusted/`.
 Access these tools only through `clauz3` (`clauz3 prove` or
 `clauz3 run`), never by running Python directly.
 
 ## Effects
 
-Import with `from tools.filesystem.trusted.effects import <name>`:
+Import with `from cz3tools.filesystem.trusted.effects import <name>`:
 
 - `read_file(path: str) -> str` — Read and return the UTF-8 text contents of ``path``.
 - `write_file(path: str, content: str) -> None` — Write ``content`` to ``path`` as UTF-8 text, creating parent dirs.
 
 ## Contracts
 
-Import the contract vocabulary with `from tools.filesystem.trusted import contracts as filesystem`:
+Import the contract vocabulary with `from cz3tools.filesystem.trusted import contracts as filesystem`:
 
 - `no_guarantees() -> ContractSpec` — Make no guarantees about filesystem effects.
 - `read_only() -> ContractSpec` — Guarantee the program performs no filesystem writes.
@@ -35,8 +35,8 @@ State guarantees on the function you want proved:
 
 ```python
 import clauz3
-from tools.filesystem.trusted import contracts as filesystem
-from tools.filesystem.trusted.effects import read_file
+from cz3tools.filesystem.trusted import contracts as filesystem
+from cz3tools.filesystem.trusted.effects import read_file
 
 
 @clauz3.guarantee(...)

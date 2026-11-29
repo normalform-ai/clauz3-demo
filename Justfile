@@ -2,7 +2,7 @@ set shell := ["bash", "-cu"]
 
 clauz3 := env_var_or_default("CLAUZ3", "clauz3")
 
-trusted-roots := "--trusted-root tools/filesystem/trusted --trusted-root tools/grep/trusted --trusted-root tools/editor/trusted --trusted-root tools/web_fetch/trusted --trusted-root tools/web_search/trusted --trusted-root tools/env/trusted"
+trusted-roots := "--trusted-root cz3tools/filesystem/trusted --trusted-root cz3tools/grep/trusted --trusted-root cz3tools/editor/trusted --trusted-root cz3tools/web_fetch/trusted --trusted-root cz3tools/web_search/trusted --trusted-root cz3tools/env/trusted"
 
 # Default: bootstrap, then explain.
 default: bootstrap
@@ -44,4 +44,4 @@ run plan:
 reinstall: clean install
 
 clean:
-    rm -rf tools/ agents/
+    rm -rf cz3tools/ agents/

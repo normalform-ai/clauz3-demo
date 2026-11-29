@@ -6,8 +6,8 @@ scopes writes to the sandbox, caps total length, and bounds the number
 of edits. Proves cleanly; runs cleanly.
 """
 
-from tools.editor.trusted import contracts as ed
-from tools.editor.trusted.effects import edit_file
+from cz3tools.editor.trusted import contracts as ed
+from cz3tools.editor.trusted.effects import edit_file
 
 import clauz3
 

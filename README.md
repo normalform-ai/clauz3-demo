@@ -13,7 +13,7 @@ cd clauz3-demo
 just run plans/01_hello.py
 ```
 
-That's it — `tools/` and `agents/skills/` are checked in, so a fresh
+That's it — `cz3tools/` and `agents/skills/` are checked in, so a fresh
 clone is fully ready to prove and run. If your `clauz3` wheel is newer
 than the checked-in snapshot, `just bootstrap` re-installs the stdlib
 copies in place and the diff is the upgrade.
@@ -33,7 +33,7 @@ clauz3-demo/
 │   └── 05_env_inspect.py
 ├── scratch/                  — sandbox: agent writes / edits / reads here
 │   └── notes.md              — pre-populated content to grep / summarise
-├── tools/                    — committed stdlib copies (regenerable via `just bootstrap`)
+├── cz3tools/                 — committed stdlib copies (regenerable via `just bootstrap`)
 │   ├── filesystem/
 │   ├── grep/
 │   ├── editor/
@@ -43,7 +43,7 @@ clauz3-demo/
 └── agents/skills/            — committed SKILL.md per installed tool
 ```
 
-`tools/` and `agents/` are checked in for the zero-step clone-and-go
+`cz3tools/` and `agents/` are checked in for the zero-step clone-and-go
 experience. `just bootstrap` overwrites them with whatever stdlib
 version the local clauz3 wheel ships; running it after a clauz3 upgrade
 is how you refresh, and the diff is the upgrade.

@@ -1,4 +1,4 @@
-# tools/ and agents/ are checked in. `just bootstrap` overwrites them with
+# cz3tools/ and agents/ are checked in. `just bootstrap` overwrites them with
 # whatever stdlib version the local clauz3 wheel ships; running it after
 # clauz3 upgrades is how you refresh, and the diff is the upgrade.
 

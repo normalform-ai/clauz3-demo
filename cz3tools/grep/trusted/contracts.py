@@ -9,7 +9,7 @@ also adds its own search-specific contracts (``searches_at_most``,
 Requires the ``filesystem`` trusted layer to be installed alongside grep.
 """
 
-from tools.filesystem.trusted import contracts as filesystem
+from cz3tools.filesystem.trusted import contracts as filesystem
 
 from clauz3.spec import ContractSpec, contract, effect
 

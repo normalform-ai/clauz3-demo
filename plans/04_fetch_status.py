@@ -9,8 +9,8 @@ through editor.edit_file (with both layers' scopes in effect) to write
 the JSON into ./scratch/.
 """
 
-from tools.web_fetch.trusted import contracts as web
-from tools.web_fetch.trusted.effects import fetch_url
+from cz3tools.web_fetch.trusted import contracts as web
+from cz3tools.web_fetch.trusted.effects import fetch_url
 
 import clauz3
 

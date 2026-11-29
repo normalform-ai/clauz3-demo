@@ -6,8 +6,8 @@ outside the explicit set) plus a blanket veto on any AWS_* / SECRET_*
 prefix as defence-in-depth.
 """
 
-from tools.env.trusted import contracts as envc
-from tools.env.trusted.effects import read_env
+from cz3tools.env.trusted import contracts as envc
+from cz3tools.env.trusted.effects import read_env
 
 import clauz3
 
